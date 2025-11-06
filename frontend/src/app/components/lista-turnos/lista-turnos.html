@@ -1,0 +1,35 @@
+<h2>Mis Turnos</h2>
+
+<div *ngIf="errorMensaje" style="color: red;">{{ errorMensaje }}</div>
+
+<a routerLink="/turnos/nuevo" class="boton-agregar">Tomar Nuevo Turno</a>
+<hr>
+
+<table *ngIf="turnos.length > 0; else noHayTurnos">
+  <thead>
+    <tr>
+      <th>ID Turno</th>
+      <th>ID Paciente</th>
+      <th>ID Sucursal</th>
+      <th>Horario</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let t of turnos">
+      <td>{{ t.turnoId }}</td>
+      <td>{{ t.pacienteId }}</td>
+      <td>{{ t.sucursalId }}</td>
+      <td>{{ t.horario | date: 'dd/MM/yyyy HH:mm' }}</td> <td>
+        <button (click)="eliminar(t.turnoId)" style="color: red;">Cancelar Turno</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noHayTurnos>
+  <p *ngIf="!errorMensaje">No tiene turnos reservados.</p>
+</ng-template>
+
+<hr>
+<a routerLink="/pacientes">Volver al Grupo Familiar</a>

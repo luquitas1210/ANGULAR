@@ -1,0 +1,60 @@
+<h2>Agregar Nuevo Miembro al Grupo Familiar</h2>
+
+<form (ngSubmit)="guardarPaciente()">
+
+  <div>
+    <label for="apellidos">Apellidos:</label>
+    <input type="text" id="apellidos" name="apellidos" [(ngModel)]="nuevoPaciente.apellidos" required>
+  </div>
+
+  <div>
+    <label for="nombres">Nombres:</label>
+    <input type="text" id="nombres" name="nombres" [(ngModel)]="nuevoPaciente.nombres" required>
+  </div>
+
+  <div>
+    <label for="dni">DNI:</label>
+    <input type="number" id="dni" name="dni" [(ngModel)]="nuevoPaciente.dni" required>
+  </div>
+
+  <div>
+    <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+    <input type="date" id="fechaNacimiento" name="fechaNacimiento" [(ngModel)]="nuevoPaciente.fechaDeNacimiento" required>
+  </div>
+
+  <div>
+    <label for="sexo">Sexo:</label>
+    <select id="sexo" name="sexo" [(ngModel)]="nuevoPaciente.sexo">
+      <option value="M">Masculino</option>
+      <option value="F">Femenino</option>
+      <option value="X">Otro</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="obraSocialId">Obra Social:</label>
+    <select id="obraSocialId" name="obraSocialId" [(ngModel)]="nuevoPaciente.obraSocialId" required>
+      <option [value]="0" disabled>Seleccione una opción...</option>
+      <option *ngFor="let os of obrasSociales" [value]="os.obraSocialId">
+        {{ os.nombre }}
+      </option>
+    </select>
+    <div *ngIf="errorCarga" style="color: red; font-size: 0.8em;">
+      {{ errorCarga }}
+    </div>
+  </div>
+
+  <div>
+    <label for="credencial">Credencial:</label>
+    <input type="text" id="credencial" name="credencial" [(ngModel)]="nuevoPaciente.credencial" required>
+  </div>
+
+  <hr>
+
+  <div *ngIf="errorMensaje" style="color: red;">
+    <strong>Error:</strong> {{ errorMensaje }}
+  </div>
+
+  <button type="submit">Guardar Paciente</button>
+  <a routerLink="/pacientes" style="margin-left: 10px;">Cancelar</a>
+</form>

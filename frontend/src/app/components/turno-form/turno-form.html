@@ -1,0 +1,58 @@
+<h2>Tomar Nuevo Turno</h2>
+
+<form (ngSubmit)="guardarTurno()">
+
+  <div>
+    <label for="pacienteId">Paciente:</label>
+    <select 
+      id="pacienteId"
+      name="pacienteId"
+      [(ngModel)]="nuevoTurno.pacienteId"
+      required>
+
+      <option [value]="0" disabled>Seleccione un paciente...</option>
+      <option *ngFor="let p of pacientes" [value]="p.pacienteId">
+        {{ p.nombres }} {{ p.apellidos }}
+      </option>
+    </select>
+  </div>
+
+  <div>
+    <label for="sucursalId">Sucursal:</label>
+    <select 
+      id="sucursalId"
+      name="sucursalId"
+      [(ngModel)]="nuevoTurno.sucursalId"
+      required>
+
+      <option [value]="0" disabled>Seleccione una sucursal...</option>
+      <option *ngFor="let s of sucursales" [value]="s.sucursalId">
+        {{ s.nombre }} ({{ s.direccion }})
+      </option>
+    </select>
+  </div>
+
+  <div>
+    <label for="horario">Fecha y Hora:</label>
+    <input 
+      type="datetime-local" 
+      id="horario"
+      name="horario"
+      [(ngModel)]="nuevoTurno.horario"
+      required>
+  </div>
+
+  <hr>
+
+  <div *ngIf="errorCarga" style="color: red; font-size: 0.8em;">
+    {{ errorCarga }}
+  </div>
+
+  <div *ngIf="errorMensaje" style="color: red;">
+    <strong>Error:</strong> {{ errorMensaje }}
+  </div>
+
+  <button type="submit">Guardar Turno</button>
+  <a routerLink="/turnos" style="margin-left: 10px;">Cancelar</a>
+
+</form>

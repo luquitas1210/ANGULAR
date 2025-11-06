@@ -1,0 +1,35 @@
+<h2>Grupo Familiar</h2>
+
+<div *ngIf="errorMensaje" style="color: red;">{{ errorMensaje }}</div>
+
+<table *ngIf="pacientes.length > 0; else noHayPacientes">
+  <thead>
+    <tr>
+      <th>DNI</th>
+      <th>Apellidos</th>
+      <th>Nombres</th>
+      <th>Obra Social</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of pacientes">
+      <td>{{ p.dni }}</td>
+      <td>{{ p.apellidos }}</td>
+      <td>{{ p.nombres }}</td>
+      <td>{{ p.obraSocial.nombre }}</td>
+      <td>
+        <button (click)="modificar(p.pacienteId)">Modificar</button>
+        <button (click)="eliminar(p.pacienteId)" style="margin-left: 5px;">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noHayPacientes>
+  <p *ngIf="!errorMensaje">No hay pacientes en el grupo familiar.</p>
+</ng-template>
+
+<hr>
+<a routerLink="/pacientes/nuevo">Agregar Nuevo Miembro</a>
+<a routerLink="/turnos" style="margin-left: 10px;">Ver Mis Turnos</a>
